@@ -1,219 +1,303 @@
 \file SerialWombat.h
 \mainpage Serial Wombat Arduino Library
 
-Welcome!
-=============
-This is the documentation for the Arduino library for the Serial Wombat 4B and Serial Wombat 18AB chips.
+The Serial Wombat Arduino library lets an Arduino, ESP32 or other Arduino-compatible
+host configure a Serial Wombat chip and read or write its pins. The chip can count
+encoder steps, debounce buttons or generate servo pulses while your sketch does
+other work.
 
-It's also a great reference for Python and C# programmers, as the interfaces in the Python and C# libraries track as closely to the Arduino library as possible.  This makes it possible for developers on any platform to share examples that can easily be ported across langauges and platforms.  This is one of the fundamental goals of the Serial Wombat Project.
+This guide covers the **Serial Wombat 4B (SW4B), 8B (SW8B), 8C (SW8C) and
+18AB (SW18AB)**. Check the chip model, pin number and installed firmware image
+before choosing a class. Two chips running the same firmware version can support
+different pin modes.
 
-Serial Wombat is a registered trademark in the USA of Broadwell Consulting Inc.  See https://www.serialwombat.com/copyright-tm for usage details.
+The [Python and C# libraries](https://www.serialwombat.com/docs-links) use similar
+pin mode concepts. The examples and signatures here are for Arduino.
+See the [SW8B, SW8C and SW18AB User Guide](https://docs.google.com/document/d/1HALZSg9vSa9lSMbJIulVIn3Gp7B18Gb1brAKQQVE670/edit?usp=sharing)
+or the [SW4B guide and other downloads](https://www.serialwombat.com/docs-links).
 
-Video Tutorials
-==============
-A video is available for Getting Started with the Serial Wombat 4B using I2C:
+Choose a chip and connection
+=============================
 
-\htmlonly
-<iframe width="560" height="315" src="https://www.youtube.com/embed/UZOnq2FdrvU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-\endhtmlonly
+| Model | Host interface | Serial Wombat pin numbers | Typical supply | I2C address (7-bit) |
+|:------|:---------------|:--------------------------|:---------------|:--------------------|
+| SW4B | I2C | 0–3, pin 0 is input only | 3.3 V or 5 V | 0x6C–0x6F, preprogrammed |
+| SW8B (CH32V003) | I2C | 0–7 | 3.3 V or 5 V on PCB0029 | 0x60 by default, 0x60–0x6F via jumpers on PCB0029 |
+| SW8C (CH32V006) | I2C | 0–7 | Board dependent, e.g. 3.3 V on YELLOW | Base address 0x60, check board settings |
+| SW18AB | I2C or UART | 0–19, with two pins reserved for the host | 3.3 V at the chip | 0x6B by default, selected by ADDR resistor |
 
-https://www.youtube.com/embed/UZOnq2FdrvU
+Use the board's wiring guide for the supply and logic levels. An onboard regulator
+can make the board input voltage different from the chip supply. On the SW18AB,
+the ADDR connection selects the interface. Reserve pins 3 and 4 for I2C or
+7 and 9 for UART. The other 18 pins are available for application use.
 
-A video is available for Getting Started with the Serial Wombat 18AB using I2C or UART:
+Read an analog input on the SW8B
+=================================
 
-\htmlonly
-<iframe width="560" height="315" src="https://www.youtube.com/embed/mYTGZtJX6po" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-\endhtmlonly
+Install **SerialWombat** from the Arduino IDE Library Manager. Connect SDA, SCL
+and ground to the host, power the board and provide I2C pull-ups if needed.
+For this example, connect a potentiometer across the SW8B supply and ground
+with its wiper on SW8B pin 0. Use the **Default** firmware image.
 
+\code{.cpp}
+#include <Wire.h>
+#include <SerialWombat.h>
 
-Overview
-==============
-This library is designed for use with the Arduio platform, but the class and interface descriptions also apply to the Python and C# libraries.
-The SerialWombatChip class is the basis for all sketches.
-Include SerialWombat.h to access all Serial Wombat classes.
+SerialWombatChip sw;
+SerialWombatAnalogInput knob(sw);
+bool ready = false;
 
-One SerialWombatChip instance should be declared for each Serial Wombat chip
-attached to the host.  This is typically done by declaring it globally:
+void setup()
+{
+    Serial.begin(115200);
+    Wire.begin();
+    if (sw.begin(Wire, 0x60) < 0 || !sw.queryVersion() || sw.inBoot)
+    {
+        Serial.println("Check power, wiring, I2C address and application firmware.");
+        return;
+    }
+    if (!sw.isPinModeSupported(PIN_MODE_ANALOGINPUT))
+    {
+        Serial.println("Select an SW8B image with Analog Input.");
+        return;
+    }
+    sw.registerErrorHandler(SerialWombatSerialErrorHandlerBrief);
+    ready = knob.begin(0) >= 0;
+}
 
-    SerialWombatChip sw;
+void loop()
+{
+    if (ready)
+    {
+        Serial.println(sw.readPublicData(0));
+    }
+    delay(100);
+}
+\endcode
 
-Once the SerialWombatChip instance is declared, it must be initialized using the SerialWombatChip.begin()
-method.  There are separate begin methods for I2C (Wire) and Uart (Serial):
+Open the Serial Monitor at 115200 baud. Turning the knob should move the reading
+between approximately 0 and 65535. This is the normalized 16-bit range, even
+when the physical ADC has fewer bits of resolution.
 
-	sw.begin(Serial);
+Create one SerialWombatChip per device and pass it to each pin object.
+SerialWombatChip::begin() resets the device by default. To connect to an
+already configured device without requesting a reset, use
+`sw.begin(Wire, 0x60, false)`. For an SW18AB wired for UART, use
+`sw.begin(Serial1)` on a host with a spare hardware serial port.
+Keep debug output on a separate port.
 
-or
+[Arduino example sketches](https://github.com/BroadwellConsultingInc/SerialWombatArdLib/tree/main/examples)
+include configurations for additional boards and pin modes.
 
-	sw.begin(Wire, 0x6C);  //I2C initialization with address 6C
-
-Presense of a Serial wombat can be determined by testing the return value
-of the SerialWombatChip.queryVersion() method:
-
-	if (sw.queryVersion())
-	{
-		//Serial Wombat chip detected.
-	}
-	else
-	{
-		//Serial Wombat  chip not detected.
-	}
-
-
-Serial Wombat Models
-==============
-
-There are currently two Serial Wombat chip models available: The Serial Wombat 4B and the Serial Wombat 18AB.
-
-The Serial Wombat 4B communicates over I2C and has 4 I/O pins not counting communication pins, 1 which is digital input only, and 3 which are Input/Output
-and analog capable.
-
-The Serial Wombat 18AB can communicate over I2C or UART based on its address pin configuration.  It has 18 I/O pins not counting communication pins.  7 or 9 pins (I2C or UART mode) are Analog capable, and 15 are capable of enhanced digital capability (pins 5,6, and 8 are not).  The SW18AB has pins numbered from 0 to 19.  Two of these pins are used for communication (3 and 4 for I2C or 7 and 9 for UART).
-
-Serial Wombat Pin Modes
-==============
-
-Most Serial Wombat functionality is achieved through Pin Modes.  Most pin modes are achieved by
-declaring an instance of a class for that pin mode with the Serial Wombat instance that pin
-mode will be attached to as a parameter.  A .begin call with additional parameters is typically
-called during the Arduino setup() function.
-
-SW4B pin modes (All pins)
----------------------------------
-
-- Button Debouncing ( SerialWombatDebouncedInput class )
-- Pulse Timing ( SerialWombatPulseTimer class )
-- Digital Input (SerialWombatChip.digitalRead() ) with optional Weak Pull Up
-- Quadrature Encoder ( SerialWombatQuadEnc class)
-- UART Receive ( SerialWombatUART class)
-
-SW4B pin modes (pins 1,2,3 only)
----------------------------
-
-- Analog Input (SerialWombatAnalogInput class)
-- Protected Output (SerialWombatProtectedOutput class)
-- PWM (SerialWombatPWM class or extended SerialWombatPWM_4AB class )
-- Servo (SerialWombatServo class)
-- UART Transmit ( SerialWombatUART class)
-- Watchdog (SerialWombatWatchdog class)
-- Digital Output ( SerialWombatChip.digitalWrite() ) with optional Open Drain mode
-
-SW18AB pin modes (All pins)
---------------------------------
-- Button Debouncing ( SerialWombatDebouncedInput class )
-- Pulse Timing ( SerialWombatPulseTimer or extended SerialWombatPulseTimer_18AB class )
-- Digital Input (SerialWombatChip.digitalRead() ) with optional Weak Pull Up or Pull Down
-- Digital Output (SerialWombatChip.digitalWrite() ) with optional Open Drain Mode
-- Matrix Keypad (SerialWombatMatrixKeypad class)
-- Protected Output (SerialWombatProtectedOutput class)
-- PWM (SerialWombatPWM class, or extended SerialWombatPWM_18AB class)
-- Pulse on Change ( SerialWombatPulseOnChange class)
-- Quadrature Encoder ( SerialWombatQuadEnc class)
-- Servo (SerialWombatServo class or extended SerialWombatServo_18AB class)
-- Software UART TX/RX ( SerialWombatSWUART class)
-- TM1637 Display Driver (SerialWombatTM1637 class)
-- Ultrasonic distance sensing (SerialWombatUltrasonicDistanceSensor class)
-- Watchdog (SerialWombatWatchdog class)
-
-SW18AB Analog pin modes ( pins 0,1,2,3,4,16,17,18,19)
---------------------------------
-- Analog Input (SerialWombatAnalogInput class or extended SerialWombatAnalogInput_18AB)
-- Capacitive Touch (SerialWombat18CapTouch class)
-- Resistance Input (SerialWombatResistanceInput class)
-
-SW18AB Enhanced Digital pin modes (All pins except 5,6,8)
---------------------------------
-- High Frequency Servo (SerialWombatHighFrequencyServo class)
-- Hardware UART ( SerialWombatUART  class)
-- WS2812 Driver (SerialWombatWS2812 class)
-- PWM with enhanced frequency/resolution ( SerialWombatPWM_18AB class)
-- Servo with enhanced resolution ( SerialWombatServo_18AB class)
-
-
-
-\warning Due to hardware initializations unexpected side effects may occur if the same pin is configured multiple times to different pin modes after Serial Wombat chip initialization
-
-Additional Capabilities:
------------------------
-
-A Serial Wombat chip can measure its own source voltage with the SerialWombatChip.readSupplyVoltage_mV method.
-
-A Serial Wombat chip can report its Model and Firmware revision with the SerialWombatChip.queryVersion method.
-
-A Serial Wombat chip can manage power consumption with the SerialWombatChip.sleep and SerialWombatChip.wake functions.
-
-A Serial Wombat chip has a unique ID available through the SerialWombatChip.uniqueIdentifier property.  See:
-https://youtu.be/IHTcKyXT_2Q  
-
-The Serial Wombat 18AB chip can measure its die temperature (low accuracy) thorugh the SerialWombatChip.readTemperature_100thsDegC method.
-
-
-Public Data and Pin Modes
-===========================
-
-A fundamental part of the Serial Wombat firmware design is public data.  Each pin has a 16-bit value that can be read or written by
-the host or by other pins.  This piece of data is typically the most important piece of data for a pin mode, such as the position
-of a Servo, the duty cycle of a PWM, the high time of a pulse measurement or the result of an analog to digital conversion.
-
-The ability to leverage this capability on the Serial Wombat 4B is quite limited due to the limited space available for code.
-
-However, the Serial Wombat 18AB chip can be configured in many ways to create efficient and interesting pin-to-pin interaction.
-
-For instance, a Servo could be configured to read its position from an AnalogInput pin attached to a potentiometer.  The servo
-would then automatically poll the Analog Input for its reading and set the servo position accordingly in real time with no
-interaction by the host beyond the initial configuration.
-
-Many of the Arduino examples for input functions show how the TM1637 driver can be used to display public data from another pin on
-a 7 segment led array.
-
-The SerialWombatPulseOnChange mode is specifically designed to leverage this capability.  For instance, if a pulse on change pin was
-wired to a piezo beeper and configured to monitor the public data of the first pin from a 4x4 matrix keypad, it could cause an audible feedback each time
-a new key was recognized.  This beeping would be done without any real-time monitoring by the Arduino host.
-
-Public data values range from 0 to 63 for pins and from 64 to 254 for other system provided values.
-
-The system provided values can be used for a variety of purposes.   Available data sources are included in the 
-
-SerialWombatDataSource enum.  For instance, the value 
-\link SerialWombatDataSource::SW_DATA_SOURCE_PACKETS_RECEIVED SW_DATA_SOURCE_PACKETS_RECEIVED \endlink 
-increments each time the Serial Wombat firmware
-processes a packet.  By configuring a Pulse On Change pin to read this value it becomes easy to create an "activity" LED which blinks
-when the host sends commands.  
-
-The value 
-\link SerialWombatDataSource::SW_DATA_SOURCE_VCC_mVOLTS SW_DATA_SOURCE_VCC_mVOLTS \endlink 
-provides the system voltage in mV.  By configuring a TM1637 display to display this public data it 
-is easy to add a system voltage indicator to the system.
-
-More complex interactions can be created by taking advantage of functionality provided by the SerialWombatAbstractScaledOutput and
-SerialWombatAbstractProcessedInput classes.   
-
-SerialWombatAbstractScaledOutput is inherited by many pins which provide a non-binary output, such as PWM, or Servo position.  This 
-inherited class provides a common framework for scaling, inverting, transforming and filtering output.  The SerialWombatAbstractScaledOutput
-class makes it easy to control how fast a Servo is allowed to move, or turn a PWM output into a PID controller which changes its output
-based on an analog or pulse timing input pin's data.  This real-time control occurs on a 1kHz basis within the Serial Wombat Chip.
-
-The SerialWombatAbstractProcessedInput class is inherited by many pins which provide non-binary input, such as Analog input, resistance input,
-pulse timing, etc.  This class provides averaging, filtering, queing, linear transform or inversion, minimum and maximum tracking, outlier exclusion, etc. for input
-pin modes.  An average of 64 raw samples could be provided as a pin's public data for example.
-
-
-User Buffer
-=======================
-The Serial Wombat 18AB firmware allocates 8192 bytes (in current version, this amount may change in the future) to a User Buffer.  This is essentially an 8192 byte
-array which is used by some pin modes to supplement each pin's statically allocated memory.  The WS2812 driver uses part of the User Buffer to create waveforms and animations for driving LEDs.  The software UART pin modes use the User Buffer to create transmit and receive queues.  Any analog or numerical input pin mode that inherits from SerialWombatAbstractProcessedInput can use the User Buffer to synchronously queue input values for analysis.
-
- It is up to the user to understand how much memory each pin mode uses and provide a starting index into the User Buffer which does not overlap with other areas of the User Buffer used by other pins.  The User Buffer can be read and written directly by the Arduino using the SerialWombatChip::readUserBuffer() and SerialWombatChip::writeUserBuffer() methods.
-
-Error Messages
+Select a firmware image
 ========================
 
-The Serial Wombat firmware will return an error message when it recognizes an invalid command.  The Serial Wombat 4B chip has limited error checking and no specific return codes
-due to limited program space.  The Serial Wombat 18AB chip has extensive error checking of commands, parameters, order of commands, etc. to help detect and debug errors.  Many functions in the Arduino library return an int16_t which returns 0 or higher for success, or a negative number corresponding to an error ID if the Serial Wombat chip returns an error.  Some Serial Wombat Arduino library function calls result in multiple command packets being sent to the Serial Wombat chip.  In some cases a function call may complete one command and error on a subsequent command.  In this case the function will return a negative error code, but unintended side effects may occur due to partial execution.  When properly configured the Serial Wombat Arduino library should not return errors.  An error handler is available which allows registration of a funciton which is called upon errors.  A sample function is provided which prints the error code to Serial if it is registered during initialization.  See the ErrorHandling examples in the Serial Wombat Arduino library examples.  Error codes are defined in the enum \link SW_ERROR_t \endlink .  If an error is detected by the Serial Wombat firmware the last packet which caused an error is stored on the Serial Wombat chip for later retreival by the Arduino through the SerialWombatChip::readLastErrorCommand() method.
-To register the default handler, call the SerialWombatChip::registerErrorHandler() method with the sample function:
+SerialWombatChip::queryVersion() updates the model, firmware revision and
+bootloader flag. A bootloader can answer a version request. Check `sw.inBoot`
+before configuring pins. Use the board markings to distinguish SW8B from SW8C.
+SerialWombatChip::isPinModeSupported() checks a mode where supported by the
+firmware. It cannot tell you whether a particular pin or optional feature is suitable.
 
-	sw.registerErrorHandler(SerialWombatSerialErrorHandlerBrief);
+SW8B firmware choices
+----------------------
 
+Each SW8B firmware image contains a different set of pin modes. Choose one image
+that includes **all** the modes your application needs. For example, the
+SW8B 2.2.6 Default image includes Servo and Analog Input but omits Debounced
+Input. Front Panel includes Debounced Input but omits Servo.
 
-The same enumerated values are used in the Arduino library and the Serial Wombat 18AB firmware, so if you're not clear on why an error is happening, examination of the firmware source code may help.  Use of the avaialble Saleae compatible Serial Wombat Protocol analyzer is also highly recommended.  A tutorial video is avaialble here: https://youtu.be/cL7kUm9qjvU .
+| SW8B image (2.2.6) | Selected uses |
+|:-------------------|:--------------|
+| Default | Analog input, servo, PWM, H-bridge and quadrature encoder |
+| Front Panel | Buttons, encoders, PWM and Random Blink |
+| TM1637 | Seven-segment display, analog input and buttons |
+| Keypad | Matrix keypad and buttons |
+| Communications | Hardware UART, software UART, SPI and queued pulses |
+| Ultrasonic Distance | Distance sensor, servo and pulse timing |
+| Brushed Motor | H-bridge, feedback input, encoder and pulse timing |
+| IR | Infrared receive and transmit, servo and PWM |
 
+See the [SW8B release catalog](https://github.com/BroadwellConsultingInc/SerialWombat/tree/main/SerialWombat8B/releases/latest)
+for the full lists. If no image includes the combination you need, consider a
+[custom SW8B build](https://youtu.be/cxfktizCmNE) or another chip.
 
+SW8C firmware choices
+----------------------
+
+The SW8C has more room for pin modes and user data than the SW8B. Its
+[application build settings](https://github.com/BroadwellConsultingInc/SerialWombat/blob/main/SerialWombat8C/SerialWombat8CApp/User/swFeatureEnable.h)
+include analog input, servo, PWM, debounced input, TM1637 and WS2812 support.
+Check the firmware supplied with your board. In the
+[SW8C release catalog](https://github.com/BroadwellConsultingInc/SerialWombat/tree/main/SerialWombat8C/releases/latest),
+only entries under `images` represent downloadable applications. An empty list
+means no prebuilt application is available there.
+
+SW18AB firmware and updates
+----------------------------
+
+The [SW18AB Standard image](https://github.com/BroadwellConsultingInc/SerialWombat/tree/main/SerialWombat18A_18B/releases/latest)
+combines many modes in one application. Pin restrictions still apply.
+
+In **WombatPanel**, connect to the device and choose **Download New Firmware**
+to review the images available for that chip. Check the model and required modes
+before programming. Use an application image intended for that model.
+See the [Arduino firmware update examples](https://github.com/BroadwellConsultingInc/SerialWombatArdLib/tree/main/examples/FirmwareUpdate)
+for an alternative update method.
+
+Choose a pin mode
+==================
+
+A pin mode defines the work the chip performs on a pin. Configure the mode in
+`setup()`, usually with `begin()`. SerialWombatServo uses `attach()`.
+Pin numbers refer to the Serial Wombat chip, not the Arduino header.
+Some modes need several pins or shared hardware resources.
+
+SW4B pin selection
+-------------------
+
+- Pins 0–3 support digital input, button debouncing, pulse timing, quadrature
+  encoder inputs and UART receive.
+- Pins 1–3 also support digital output, analog input, protected output, PWM,
+  servo, UART transmit and watchdog. Pin 0 cannot drive an output.
+
+SW18AB pin selection
+---------------------
+
+- General-purpose pins support digital I/O, buttons, pulse timing, encoders,
+  servo and PWM. Reserve the two host communication pins first.
+- Analog input, capacitive touch and resistance input use pins 0–4 and 16–19.
+  Pins 3 and 4 are unavailable for analog use when I2C is the host interface.
+- Enhanced digital functions such as high-frequency servo, hardware UART,
+  WS2812 and enhanced PWM require enhanced pins. Exclude pins 5, 6 and 8
+  as well as the host communication pins.
+
+Arduino class reference by task
+--------------------------------
+
+The following directory spans the family. Check the model and image above
+before using a class. Some extended classes retain the suffix `_18AB`.
+For example, SerialWombatServo_18AB adds scaled output controls that can also
+be used on an SW8B build with Servo and the corresponding scaling features.
+The suffix alone does not establish support for a particular operation.
+
+| Task | Arduino classes and methods |
+|:-----|:----------------------------|
+| Read or drive a digital pin | SerialWombatChip::digitalRead(), SerialWombatChip::digitalWrite(), SerialWombatDigitalInput_18AB, SerialWombatDigitalOutput_18AB |
+| Read a button, keypad or encoder | SerialWombatDebouncedInput, SerialWombatMatrixKeypad, SerialWombatQuadEnc, SerialWombatQuadEnc_18AB |
+| Measure voltage, touch or resistance | SerialWombatAnalogInput, SerialWombatAnalogInput_18AB, SerialWombat18CapTouch, SerialWombatResistanceInput |
+| Measure pulses or distance | SerialWombatPulseTimer, SerialWombatPulseTimer_18AB, SerialWombatUltrasonicDistanceSensor |
+| Generate PWM or frequency | SerialWombatPWM, SerialWombatPWM_4AB, SerialWombatPWM_18AB, SerialWombatFrequencyOutput |
+| Drive a hobby servo | SerialWombatServo, SerialWombatServo_18AB, SerialWombatHighFrequencyServo |
+| Control a motor driver | SerialWombatHBridge, SerialWombatHBridge_18AB |
+| Respond to changes or timeouts | SerialWombatPulseOnChange, SerialWombatProtectedOutput, SerialWombatWatchdog |
+| Control LEDs | SerialWombatBlink, SerialWombatRandomBlink, SerialWombatCharlieplex, SerialWombatWS2812 |
+| Drive a display | SerialWombatTM1637, SerialWombatLiquidCrystal, SerialWombat18ABVGA |
+| Communicate with peripherals | SerialWombatUART, SerialWombatSWUART, SerialWombatSPI, SerialWombatPS2Keyboard |
+| Receive or transmit infrared | SerialWombatIRRx, SerialWombatIRTx |
+| Generate or count fast signals | SerialWombatHSClock, SerialWombatHSCounter, SerialWombatQueuedPulseOutput |
+| Process or record data | SerialWombatProcessedInputPin, SerialWombat18ABDataLogger, SerialWombatQueue |
+
+\warning Changing a pin from one mode to another can leave hardware peripherals configured. Reset the chip before testing a different configuration.
+
+Connect inputs to outputs
+==========================
+
+Each pin has a 16-bit **public data** value. Its meaning depends on the mode.
+An analog input normally reports 0–65535 across the ADC range. A PWM output
+uses 0–65535 for 0–100% duty cycle. A pulse timer can report time in
+microseconds. Check units before connecting two modes.
+
+Use SerialWombatChip::readPublicData() to read a value and
+SerialWombatChip::writePublicData() to set a writable value. SerialWombatDataSource
+also identifies internal values such as the supply voltage in millivolts
+and the number of packets received.
+
+For example, to control LED brightness with a potentiometer on an SW8B
+Default build or SW18AB:
+
+1. Configure an analog-capable pin as an analog input.
+2. Configure a second pin as a PWM output.
+3. Set the PWM scaled output source to the analog input pin. With the full
+   input and output ranges, half supply gives approximately 50% duty cycle.
+
+The chip updates the output without the host reading and rewriting each sample.
+
+- **Processed Input** (SerialWombatAbstractProcessedInput) can average, filter,
+  invert or transform measurements before publishing them.
+- **Scaled Output** (SerialWombatAbstractScaledOutput) can map a source value
+  to an output range. Depending on the build, options include inversion,
+  rate limiting, hysteresis, PID control, timeout and endstop handling.
+- **Pulse on Change** (SerialWombatPulseOnChange) watches a public data value
+  and generates a pulse when the configured change occurs.
+
+Save a configuration for startup
+=================================
+
+On firmware supporting **Self Configuration**, the chip can replay stored
+commands at power-up. In WombatPanel, test the pin settings, capture the
+configuration commands in initialization order, then store the sequence.
+Power-cycle the board with the host sketch stopped and verify the result.
+WombatPanel can also generate Arduino configuration code for use in a sketch.
+
+The SW8B can store up to 24 eight-byte command packets and the SW18AB up to
+170. A single pin can require several packets.
+SerialWombatChip::isConfiguredWithStartupCommands() checks the SW8B startup
+area. The current SW18AB implementation returns false unconditionally, so
+verify SW18AB startup behavior by power-cycling the board.
+
+User Buffer
+============
+
+The User Buffer is shared RAM for features such as queues, display data and
+WS2812 patterns. It is separate from nonvolatile startup commands.
+The application firmware defines these sizes in `deviceSpecific.h`:
+
+| Chip | User Buffer size |
+|:-----|-----------------:|
+| SW8B | 128 bytes |
+| SW8C | 4092 bytes |
+| SW18AB | 8192 bytes |
+
+Check your build before assigning offsets. Allocate a distinct region for
+each user of the buffer, including any queue headers or other overhead.
+For example, a region starting at byte 0 with length 32 occupies bytes 0–31.
+The next region can start at byte 32.
+
+Troubleshooting and diagnostics
+================================
+
+- **No response:** Check power, common ground, SDA, SCL, pull-ups and the
+  7-bit address. For UART, verify the SW18AB ADDR selection and cross TX and RX.
+- **A sketch compiles but a pin does not work:** Check the installed image,
+  pin capabilities and reserved pins. Check configuration calls for errors.
+  The example above sends protocol errors to the Serial Monitor using
+  SerialWombatChip::registerErrorHandler(). Error reporting varies by firmware.
+- **Unexpected analog readings:** Check the reference supply using
+  SerialWombatChip::readSupplyVoltage_mV() and verify the selected public data
+  source and filter settings.
+- **Device identification:** SerialWombatChip::readUniqueIdentifier() fills
+  `uniqueIdentifier` and `uniqueIdentifierLength` on supported devices.
+- **Other device functions:** See SerialWombatChip::sleep4B(),
+  SerialWombatChip::sleep8B(), SerialWombatChip::wake() and the SW18AB
+  die temperature estimate from SerialWombatChip::readTemperature_100thsDegC().
+
+Video tutorials and resources
+==============================
+
+- [SW4B getting started with I2C](https://www.youtube.com/watch?v=UZOnq2FdrvU)
+- [SW8B PCB0029 getting started with Arduino and firmware selection](https://www.youtube.com/watch?v=M_dcgEdSnF8)
+- [SW18AB getting started with I2C or UART](https://www.youtube.com/watch?v=mYTGZtJX6po)
+- [Double-click detection, toggle and endstops in firmware 2.2.6](https://www.youtube.com/watch?v=fjP10aMeMXI)
+- [Unique device identification](https://youtu.be/IHTcKyXT_2Q)
+- [Debugging packets with the Saleae protocol analyzer](https://youtu.be/cL7kUm9qjvU)
+- [Serial Wombat firmware source](https://github.com/BroadwellConsultingInc/SerialWombat)
+- [User guides, WombatPanel and library downloads](https://www.serialwombat.com/docs-links)
+
+\htmlonly
+<iframe width="560" height="315" loading="lazy" title="SW4B I2C tutorial" src="https://www.youtube.com/embed/UZOnq2FdrvU" allowfullscreen></iframe>
+<iframe width="560" height="315" loading="lazy" title="SW8B Arduino tutorial" src="https://www.youtube.com/embed/M_dcgEdSnF8" allowfullscreen></iframe>
+<iframe width="560" height="315" loading="lazy" title="SW18AB I2C and UART tutorial" src="https://www.youtube.com/embed/mYTGZtJX6po" allowfullscreen></iframe>
+\endhtmlonly
+
+Serial Wombat is a registered trademark of Broadwell Consulting Inc. in the USA.
+See [trademark usage](https://www.serialwombat.com/copyright-tm).
