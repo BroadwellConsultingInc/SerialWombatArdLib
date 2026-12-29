@@ -45,23 +45,76 @@ while the chip counts transitions independently of the host.
 Available functions depend on the chip, pin and firmware image. Some extended
 classes retain the `_18AB` suffix even when other chips support the same features.
 
-| Task | Arduino classes and methods |
-|:-----|:----------------------------|
-| Read or drive a digital pin | SerialWombatChip::digitalRead(), SerialWombatChip::digitalWrite(), SerialWombatDigitalInput_18AB, SerialWombatDigitalOutput_18AB |
-| Read a button, keypad or encoder | SerialWombatDebouncedInput, SerialWombatMatrixKeypad, SerialWombatQuadEnc, SerialWombatQuadEnc_18AB |
-| Measure voltage, touch or resistance | SerialWombatAnalogInput, SerialWombatAnalogInput_18AB, SerialWombat18CapTouch, SerialWombatResistanceInput |
-| Measure pulses or distance | SerialWombatPulseTimer, SerialWombatPulseTimer_18AB, SerialWombatUltrasonicDistanceSensor |
-| Generate PWM or frequency | SerialWombatPWM, SerialWombatPWM_4AB, SerialWombatPWM_18AB, SerialWombatFrequencyOutput |
-| Drive a hobby servo | SerialWombatServo, SerialWombatServo_18AB, SerialWombatHighFrequencyServo |
-| Control a motor driver | SerialWombatHBridge, SerialWombatHBridge_18AB |
-| Respond to changes or timeouts | SerialWombatPulseOnChange, SerialWombatProtectedOutput, SerialWombatWatchdog |
-| Control LEDs | SerialWombatBlink, SerialWombatRandomBlink, SerialWombatCharlieplex, SerialWombatWS2812 |
-| Drive a display | SerialWombatTM1637, SerialWombatLiquidCrystal, SerialWombat18ABVGA |
-| Communicate with peripherals | SerialWombatUART, SerialWombatSWUART, SerialWombatSPI, SerialWombatPS2Keyboard |
-| Receive or transmit infrared | SerialWombatIRRx, SerialWombatIRTx |
-| Generate or count fast signals | SerialWombatHSClock, SerialWombatHSCounter, SerialWombatQueuedPulseOutput |
-| Process or record data | SerialWombatProcessedInputPin, SerialWombat18ABDataLogger, SerialWombatQueue |
-| Process input values or scale outputs | SerialWombatAbstractProcessedInput, SerialWombatAbstractScaledOutput |
+Pin mode APIs and firmware availability
+----------------------------------------
+
+Follow a class or method link to see its Arduino/C++ API. **Yes** indicates that
+the mode is included. A dash means the mode is absent from the listed builds.
+Support for a mode does not guarantee every option on every pin.
+
+- [SW4B](https://github.com/BroadwellConsultingInc/SerialWombat/blob/main/SerialWombat4A_4B/Wombat16F15214.X/protocol.c) follows the firmware's pin mode handlers.
+- [SW8B 2.2.6](https://github.com/BroadwellConsultingInc/SerialWombat/blob/main/SerialWombat8B/releases/latest/firmware-catalog.json) lists the image names. **All** means all eight released images. Charlieplex requires a custom build.
+- [SW8C](https://github.com/BroadwellConsultingInc/SerialWombat/blob/main/SerialWombat8C/SerialWombat8CApp/User/swFeatureEnable.h) shows features enabled in the application source. The [SW8C catalog](https://github.com/BroadwellConsultingInc/SerialWombat/tree/main/SerialWombat8C/releases/latest) has no prebuilt application images listed.
+- [SW18AB Standard 2.2.6](https://github.com/BroadwellConsultingInc/SerialWombat/blob/main/SerialWombat18A_18B/releases/latest/firmware-catalog.json) follows the release catalog. Two differences from the source are explained below the table.
+
+| Pin mode | Arduino API | SW4B | SW8B images | SW8C source | SW18AB Standard |
+|:---------|:------------|:----:|:------------|:-----------:|:---------------:|
+| Analog Input | \ref SerialWombatAnalogInput, \ref SerialWombatAnalogInput_18AB | Yes | Default, Front Panel, TM1637, Ultrasonic Distance, Brushed Motor, IR | Yes | Yes |
+| Blink | \ref SerialWombatBlink | — | All | Yes | Yes |
+| Capacitive Touch | \ref SerialWombat18CapTouch | — | — | — | Yes |
+| Character LCD | \ref SerialWombatLiquidCrystal | — | — | — | Yes |
+| Charlieplex | \ref SerialWombatCharlieplex | — | Custom only | — | Yes |
+| Counter | Unverified | — | — | — | Catalog only |
+| Debounced Input | \ref SerialWombatDebouncedInput | Yes | Front Panel, TM1637, Keypad, Brushed Motor | Yes | Yes |
+| Digital I/O | SerialWombatChip::digitalRead(), SerialWombatChip::digitalWrite(), \ref SerialWombatDigitalInput_18AB, \ref SerialWombatDigitalOutput_18AB | Yes | All | Yes | Yes |
+| Frame Timer | SerialWombatChip::writeFrameTimerPin() | — | — | — | Source only |
+| Frequency Output | \ref SerialWombatFrequencyOutput, \ref SerialWombatFrequencyOutput_18AB | — | Default, Front Panel | Yes | Yes |
+| H Bridge | \ref SerialWombatHBridge, \ref SerialWombatHBridge_18AB | — | Default, Brushed Motor | Yes | Yes |
+| Hardware UART | \ref SerialWombatUART | Yes | Communications | Yes | Yes |
+| Hardware UART 2 | \ref SerialWombatUART | — | — | Yes | Yes |
+| High Frequency Servo | \ref SerialWombatHighFrequencyServo | — | — | — | Yes |
+| High Speed Clock | \ref SerialWombatHSClock | — | — | — | Yes |
+| High Speed Counter | \ref SerialWombatHSCounter | — | — | — | Yes |
+| I2C Controller | SerialWombatChip::sendPacket() (raw packets) | — | — | — | Yes |
+| Input Processor | \ref SerialWombatProcessedInputPin | — | Default, Front Panel, Ultrasonic Distance, Brushed Motor | Yes | Yes |
+| IR Receive | \ref SerialWombatIRRx | — | IR | Yes | Yes |
+| IR Transmit | \ref SerialWombatIRTx | — | IR | Yes | Yes |
+| Matrix Keypad | \ref SerialWombatMatrixKeypad | — | Keypad | Yes | Yes |
+| MAX7219 Matrix | SerialWombatChip::sendPacket() (raw packets) | — | — | — | Yes |
+| Protected Output | \ref SerialWombatProtectedOutput | Yes | — | — | Yes |
+| PS/2 Keyboard | \ref SerialWombatPS2Keyboard | — | — | — | Yes |
+| Pulse On Change | \ref SerialWombatPulseOnChange | — | Front Panel, TM1637 | Yes | Yes |
+| Pulse Timer | \ref SerialWombatPulseTimer, \ref SerialWombatPulseTimer_18AB | Yes | Ultrasonic Distance, Brushed Motor | Yes | Yes |
+| PWM Output | \ref SerialWombatPWM, \ref SerialWombatPWM_4AB, \ref SerialWombatPWM_18AB | Yes | Default, Front Panel, Ultrasonic Distance, Brushed Motor, IR | Yes | Yes |
+| Quadrature Encoder | \ref SerialWombatQuadEnc, \ref SerialWombatQuadEnc_18AB | Yes | Default, Front Panel, TM1637, Brushed Motor | Yes | Yes |
+| Queued Pulse Output | \ref SerialWombatQueuedPulseOutput | — | Communications | Yes | Yes |
+| Random Blink | \ref SerialWombatRandomBlink | — | Front Panel | Yes | Yes |
+| Resistance Input | \ref SerialWombatResistanceInput | — | — | — | Yes |
+| Servo Output | \ref SerialWombatServo, \ref SerialWombatServo_18AB | Yes | Default, Ultrasonic Distance, IR | Yes | Yes |
+| Software UART | \ref SerialWombatSWUART | — | Communications | Yes | Yes |
+| SPI | \ref SerialWombatSPI | — | Communications | Yes | Yes |
+| Throughput Consumer | \ref SerialWombatThroughputConsumer | — | Communications | Yes | Yes |
+| TM1637 Display | \ref SerialWombatTM1637 | — | TM1637 | Yes | Yes |
+| Ultrasonic Distance | \ref SerialWombatUltrasonicDistanceSensor | — | Ultrasonic Distance | Yes | Yes |
+| VGA Output | \ref SerialWombat18ABVGA | — | — | — | Yes |
+| Watchdog | \ref SerialWombatWatchdog | Yes | — | — | Yes |
+| WS2812 LED Driver | \ref SerialWombatWS2812 | — | — | Yes | Yes |
+
+The SW18AB catalog lists **Counter** (mode 9), but the
+[shared firmware dispatcher](https://github.com/BroadwellConsultingInc/SerialWombat/blob/main/SerialWombatPinModes/protocolCommon.c)
+has no corresponding handler. For **High Speed Counter** (mode 30), use
+SerialWombatHSCounter. **Frame Timer** (mode 21) is enabled in the
+[SW18AB source](https://github.com/BroadwellConsultingInc/SerialWombat/blob/main/SerialWombat18A_18B/SerialWombat18A_18B.X/swFeatureEnable.h)
+but absent from the catalog. Neither discrepancy has been verified on the released binary.
+
+For modes marked **raw packets**, SerialWombatChip::sendPacket() provides
+protocol access without a dedicated Arduino class.
+
+Related APIs
+------------
+
+- Use SerialWombatAbstractProcessedInput and SerialWombatAbstractScaledOutput for input processing and output scaling.
+- Use SerialWombat18ABDataLogger and SerialWombatQueue for data capture and buffering.
 
 Serial Wombat is a registered trademark of Broadwell Consulting Inc. in the USA.
 See [trademark usage](https://www.serialwombat.com/copyright-tm).
