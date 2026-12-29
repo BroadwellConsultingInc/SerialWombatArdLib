@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['wombat_20arduino_20library_0',['Serial Wombat Arduino Library',['../index.html',1,'']]]
+  ['wombat_20api_20reference_0',['Serial Wombat API Reference',['../index.html',1,'']]]
 ];

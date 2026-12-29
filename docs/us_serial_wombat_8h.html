@@ -101,148 +101,148 @@ $(function(){ initResizable(false); });
 <code>#include &quot;Stream.h&quot;</code><br />
 <code>#include &quot;Wire.h&quot;</code><br />
 <code>#include &quot;Arduino.h&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_errors_8h_source.html">SerialWombatErrors.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_pin_8h_source.html">SerialWombatPin.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_queue_8h_source.html">SerialWombatQueue.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat18_a_b_data_logger_8h_source.html">SerialWombat18ABDataLogger.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_abstract_button_8h_source.html">SerialWombatAbstractButton.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_abstract_processed_input_8h_source.html">SerialWombatAbstractProcessedInput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_abstract_scaled_output_8h_source.html">SerialWombatAbstractScaledOutput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_blink_8h_source.html">SerialWombatBlink.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat18_cap_touch_8h_source.html">SerialWombat18CapTouch.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat18_a_b_v_g_a_8h_source.html">SerialWombat18ABVGA.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_analog_input_8h_source.html">SerialWombatAnalogInput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_charlieplex_8h_source.html">SerialWombatCharlieplex.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_debounced_input_8h_source.html">SerialWombatDebouncedInput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_digital_input_8h_source.html">SerialWombatDigitalInput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_digital_output_8h_source.html">SerialWombatDigitalOutput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_frequency_output_8h_source.html">SerialWombatFrequencyOutput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_h_bridge_8h_source.html">SerialWombatHBridge.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_h_s_clock_8h_source.html">SerialWombatHSClock.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_h_s_counter_8h_source.html">SerialWombatHSCounter.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_i_r_rx_8h_source.html">SerialWombatIRRx.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_i_r_tx_8h_source.html">SerialWombatIRTx.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_liquid_crystal_8h_source.html">SerialWombatLiquidCrystal.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_matrix_keypad_8h_source.html">SerialWombatMatrixKeypad.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_processed_input_pin_8h_source.html">SerialWombatProcessedInputPin.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_protected_output_8h_source.html">SerialWombatProtectedOutput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_p_s2_keyboard_8h_source.html">SerialWombatPS2Keyboard.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_pulse_on_change_8h_source.html">SerialWombatPulseOnChange.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_pulse_timer_8h_source.html">SerialWombatPulseTimer.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_p_w_m_8h_source.html">SerialWombatPWM.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_quad_enc_8h_source.html">SerialWombatQuadEnc.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_queued_pulse_output_8h_source.html">SerialWombatQueuedPulseOutput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_random_blink_8h_source.html">SerialWombatRandomBlink.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_resistance_input_8h_source.html">SerialWombatResistanceInput.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_servo_8h_source.html">SerialWombatServo.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_s_p_i_8h_source.html">SerialWombatSPI.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_t_m1637_8h_source.html">SerialWombatTM1637.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_u_a_r_t_8h_source.html">SerialWombatUART.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_ultrasonic_distance_sensor_8h_source.html">SerialWombatUltrasonicDistanceSensor.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_watchdog_8h_source.html">SerialWombatWatchdog.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_w_s2812_8h_source.html">SerialWombatWS2812.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_serial_wombat_throughput_consumer_8h_source.html">SerialWombatThroughputConsumer.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_p_c_b0030___bridge_8h_source.html">PCB0030_Bridge.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_p_c_b0031___grip_8h_source.html">PCB0031_Grip.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_p_c_b0041___remcon_8h_source.html">PCB0041_Remcon.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_p_c_b0042___l_s_d_8h_source.html">PCB0042_LSD.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_p_c_b0046___h_s_d_8h_source.html">PCB0046_HSD.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="us_p_c_b0048___mux_8h_source.html">PCB0048_Mux.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_errors_8h_source.html">SerialWombatErrors.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_pin_8h_source.html">SerialWombatPin.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_queue_8h_source.html">SerialWombatQueue.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat18_a_b_data_logger_8h_source.html">SerialWombat18ABDataLogger.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_abstract_button_8h_source.html">SerialWombatAbstractButton.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_abstract_processed_input_8h_source.html">SerialWombatAbstractProcessedInput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_abstract_scaled_output_8h_source.html">SerialWombatAbstractScaledOutput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_blink_8h_source.html">SerialWombatBlink.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat18_cap_touch_8h_source.html">SerialWombat18CapTouch.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat18_a_b_v_g_a_8h_source.html">SerialWombat18ABVGA.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_analog_input_8h_source.html">SerialWombatAnalogInput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_charlieplex_8h_source.html">SerialWombatCharlieplex.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_debounced_input_8h_source.html">SerialWombatDebouncedInput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_digital_input_8h_source.html">SerialWombatDigitalInput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_digital_output_8h_source.html">SerialWombatDigitalOutput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_frequency_output_8h_source.html">SerialWombatFrequencyOutput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_h_bridge_8h_source.html">SerialWombatHBridge.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_h_s_clock_8h_source.html">SerialWombatHSClock.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_h_s_counter_8h_source.html">SerialWombatHSCounter.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_i_r_rx_8h_source.html">SerialWombatIRRx.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_i_r_tx_8h_source.html">SerialWombatIRTx.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_liquid_crystal_8h_source.html">SerialWombatLiquidCrystal.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_matrix_keypad_8h_source.html">SerialWombatMatrixKeypad.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_processed_input_pin_8h_source.html">SerialWombatProcessedInputPin.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_protected_output_8h_source.html">SerialWombatProtectedOutput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_p_s2_keyboard_8h_source.html">SerialWombatPS2Keyboard.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_pulse_on_change_8h_source.html">SerialWombatPulseOnChange.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_pulse_timer_8h_source.html">SerialWombatPulseTimer.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_p_w_m_8h_source.html">SerialWombatPWM.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_quad_enc_8h_source.html">SerialWombatQuadEnc.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_queued_pulse_output_8h_source.html">SerialWombatQueuedPulseOutput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_random_blink_8h_source.html">SerialWombatRandomBlink.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_resistance_input_8h_source.html">SerialWombatResistanceInput.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_servo_8h_source.html">SerialWombatServo.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_s_p_i_8h_source.html">SerialWombatSPI.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_t_m1637_8h_source.html">SerialWombatTM1637.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_u_a_r_t_8h_source.html">SerialWombatUART.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_ultrasonic_distance_sensor_8h_source.html">SerialWombatUltrasonicDistanceSensor.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_watchdog_8h_source.html">SerialWombatWatchdog.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_w_s2812_8h_source.html">SerialWombatWS2812.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_serial_wombat_throughput_consumer_8h_source.html">SerialWombatThroughputConsumer.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_p_c_b0030___bridge_8h_source.html">PCB0030_Bridge.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_p_c_b0031___grip_8h_source.html">PCB0031_Grip.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_p_c_b0041___remcon_8h_source.html">PCB0041_Remcon.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_p_c_b0042___l_s_d_8h_source.html">PCB0042_LSD.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_p_c_b0046___h_s_d_8h_source.html">PCB0046_HSD.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usus_p_c_b0048___mux_8h_source.html">PCB0048_Mux.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><img src="us_serial_wombat_8h__dep__incl.png" border="0" usemap="#a_serial_wombat_8hdep" alt=""/></div>
+<div class="center"><img src="usus_serial_wombat_8h__dep__incl.png" border="0" usemap="#a_serial_wombat_8hdep" alt=""/></div>
 <map name="a_serial_wombat_8hdep" id="a_serial_wombat_8hdep">
 <area shape="rect" title=" " alt="" coords="4188,5,4302,32"/>
-<area shape="rect" href="us_p_c_b0030___bridge_8h.html" title=" " alt="" coords="5,88,138,115"/>
+<area shape="rect" href="usus_p_c_b0030___bridge_8h.html" title=" " alt="" coords="5,88,138,115"/>
 <area shape="poly" title=" " alt="" coords="4172,23,3382,24,2116,32,1460,39,870,50,408,64,245,73,137,83,102,90,101,85,136,77,245,67,408,59,869,44,1460,34,2116,27,3382,19,4172,17"/>
-<area shape="rect" href="us_p_c_b0031___grip_8h.html" title=" " alt="" coords="161,88,280,115"/>
+<area shape="rect" href="usus_p_c_b0031___grip_8h.html" title=" " alt="" coords="161,88,280,115"/>
 <area shape="poly" title=" " alt="" coords="4172,23,3407,24,2187,31,1554,38,986,49,542,64,385,73,281,83,248,90,247,85,280,77,384,67,542,58,986,44,1554,33,2187,26,3407,19,4172,17"/>
-<area shape="rect" href="us_p_c_b0041___remcon_8h.html" title=" " alt="" coords="305,88,449,115"/>
+<area shape="rect" href="usus_p_c_b0041___remcon_8h.html" title=" " alt="" coords="305,88,449,115"/>
 <area shape="poly" title=" " alt="" coords="4172,23,3437,26,2270,36,1124,54,700,67,550,74,451,83,412,90,411,85,450,77,549,69,699,61,1123,48,2270,30,3437,21,4172,18"/>
-<area shape="rect" href="us_p_c_b0042___l_s_d_8h.html" title=" " alt="" coords="474,88,595,115"/>
+<area shape="rect" href="usus_p_c_b0042___l_s_d_8h.html" title=" " alt="" coords="474,88,595,115"/>
 <area shape="poly" title=" " alt="" coords="4172,23,3461,25,2340,33,1760,41,1240,51,833,65,689,73,595,83,562,90,561,85,594,77,689,68,833,60,1240,46,1760,35,2340,28,3461,20,4172,17"/>
-<area shape="rect" href="us_p_c_b0046___h_s_d_8h.html" title=" " alt="" coords="619,88,743,115"/>
+<area shape="rect" href="usus_p_c_b0046___h_s_d_8h.html" title=" " alt="" coords="619,88,743,115"/>
 <area shape="poly" title=" " alt="" coords="4173,23,3488,26,2413,35,1859,42,1361,53,972,66,835,74,744,83,710,90,709,85,743,77,834,69,972,61,1361,47,1858,37,2413,29,3488,20,4173,18"/>
-<area shape="rect" href="us_p_c_b0048___mux_8h.html" title=" " alt="" coords="767,88,888,115"/>
+<area shape="rect" href="usus_p_c_b0048___mux_8h.html" title=" " alt="" coords="767,88,888,115"/>
 <area shape="poly" title=" " alt="" coords="4173,23,3513,26,2484,35,1478,53,1106,66,975,74,888,83,855,90,854,85,887,77,974,69,1106,61,1477,48,2484,30,3513,21,4173,18"/>
-<area shape="rect" href="us_serial_wombat_8cpp.html" title=" " alt="" coords="912,88,1039,115"/>
+<area shape="rect" href="usus_serial_wombat_8cpp.html" title=" " alt="" coords="912,88,1039,115"/>
 <area shape="poly" title=" " alt="" coords="4173,23,3542,27,2564,37,1610,55,1258,67,1051,83,1016,90,1015,85,1050,77,1257,62,1610,49,2564,31,3542,21,4173,18"/>
-<area shape="rect" href="us_serial_wombat18_a_b_data_logger_8h.html" title=" " alt="" coords="1063,88,1275,115"/>
+<area shape="rect" href="usus_serial_wombat18_a_b_data_logger_8h.html" title=" " alt="" coords="1063,88,1275,115"/>
 <area shape="poly" title=" " alt="" coords="4173,23,3636,24,2796,32,2346,40,1920,50,1552,64,1276,83,1222,90,1221,85,1275,77,1552,59,1920,45,2346,34,2796,27,3636,19,4173,17"/>
-<area shape="rect" href="us_serial_wombat18_a_b_v_g_a_8h.html" title=" " alt="" coords="1300,88,1473,115"/>
+<area shape="rect" href="usus_serial_wombat18_a_b_v_g_a_8h.html" title=" " alt="" coords="1300,88,1473,115"/>
 <area shape="poly" title=" " alt="" coords="4173,22,3667,23,2884,30,2466,37,2071,48,1730,63,1473,83,1429,90,1428,85,1473,77,1729,57,2071,42,2466,31,2884,24,3667,18,4173,17"/>
-<area shape="rect" href="us_serial_wombat18_cap_touch_8h.html" title=" " alt="" coords="1497,88,1683,115"/>
+<area shape="rect" href="usus_serial_wombat18_cap_touch_8h.html" title=" " alt="" coords="1497,88,1683,115"/>
 <area shape="poly" title=" " alt="" coords="4173,23,3701,25,2980,33,2233,51,1920,65,1684,83,1636,90,1635,85,1683,77,1919,60,2233,46,2980,28,3701,20,4173,17"/>
-<area shape="rect" href="us_serial_wombat_abstract_button_8h.html" title=" " alt="" coords="1707,88,1908,115"/>
+<area shape="rect" href="usus_serial_wombat_abstract_button_8h.html" title=" " alt="" coords="1707,88,1908,115"/>
 <area shape="poly" title=" " alt="" coords="4173,23,3738,27,3082,36,2405,54,2121,67,1908,83,1857,90,1856,85,1907,77,2121,62,2405,49,3082,31,3738,21,4173,18"/>
-<area shape="rect" href="us_serial_wombat_abstract_processed_input_8h.html" title=" " alt="" coords="1932,80,2145,123"/>
+<area shape="rect" href="usus_serial_wombat_abstract_processed_input_8h.html" title=" " alt="" coords="1932,80,2145,123"/>
 <area shape="poly" title=" " alt="" coords="4173,23,3191,39,2588,57,2336,69,2146,83,2145,77,2336,63,2588,52,3191,34,4173,18"/>
-<area shape="rect" href="us_serial_wombat_abstract_scaled_output_8h.html" title=" " alt="" coords="2169,80,2360,123"/>
+<area shape="rect" href="usus_serial_wombat_abstract_scaled_output_8h.html" title=" " alt="" coords="2169,80,2360,123"/>
 <area shape="poly" title=" " alt="" coords="4173,23,3290,40,2754,57,2531,69,2362,83,2361,77,2530,64,2754,52,3289,35,4172,18"/>
-<area shape="rect" href="us_serial_wombat_analog_input_8h.html" title=" " alt="" coords="2384,88,2567,115"/>
+<area shape="rect" href="usus_serial_wombat_analog_input_8h.html" title=" " alt="" coords="2384,88,2567,115"/>
 <area shape="poly" title=" " alt="" coords="4173,24,3385,41,2913,59,2716,70,2568,83,2521,90,2520,85,2567,77,2716,65,2913,54,3384,36,4173,18"/>
-<area shape="rect" href="us_serial_wombat_blink_8h.html" title=" " alt="" coords="2591,88,2733,115"/>
+<area shape="rect" href="usus_serial_wombat_blink_8h.html" title=" " alt="" coords="2591,88,2733,115"/>
 <area shape="poly" title=" " alt="" coords="4172,24,3877,29,3460,40,3040,57,2865,69,2733,83,2696,90,2695,85,2732,77,2865,64,3040,52,3460,34,3877,24,4172,18"/>
-<area shape="rect" href="us_serial_wombat_charlieplex_8h.html" title=" " alt="" coords="2757,88,2935,115"/>
+<area shape="rect" href="usus_serial_wombat_charlieplex_8h.html" title=" " alt="" coords="2757,88,2935,115"/>
 <area shape="poly" title=" " alt="" coords="4173,22,3961,24,3655,31,3299,49,3115,64,2936,83,2891,90,2890,85,2935,77,3115,58,3298,44,3655,26,3961,18,4172,17"/>
-<area shape="rect" href="us_serial_wombat_debounced_input_8h.html" title=" " alt="" coords="2959,88,3168,115"/>
+<area shape="rect" href="usus_serial_wombat_debounced_input_8h.html" title=" " alt="" coords="2959,88,3168,115"/>
 <area shape="poly" title=" " alt="" coords="4173,24,3995,28,3746,38,3459,56,3168,83,3118,90,3117,85,3167,77,3459,51,3746,33,3995,23,4173,18"/>
-<area shape="rect" href="us_serial_wombat_frequency_output_8h.html" title=" " alt="" coords="3192,88,3405,115"/>
+<area shape="rect" href="usus_serial_wombat_frequency_output_8h.html" title=" " alt="" coords="3192,88,3405,115"/>
 <area shape="poly" title=" " alt="" coords="4173,25,3840,44,3624,60,3405,83,3355,90,3354,85,3405,77,3623,55,3840,38,4173,20"/>
-<area shape="rect" href="us_serial_wombat_h_bridge_8h.html" title=" " alt="" coords="3429,88,3589,115"/>
+<area shape="rect" href="usus_serial_wombat_h_bridge_8h.html" title=" " alt="" coords="3429,88,3589,115"/>
 <area shape="poly" title=" " alt="" coords="4173,26,3915,45,3753,61,3591,83,3551,90,3550,85,3590,77,3752,56,3914,40,4172,21"/>
-<area shape="rect" href="us_serial_wombat_h_s_clock_8h.html" title=" " alt="" coords="3614,88,3780,115"/>
+<area shape="rect" href="usus_serial_wombat_h_s_clock_8h.html" title=" " alt="" coords="3614,88,3780,115"/>
 <area shape="poly" title=" " alt="" coords="4173,30,3994,51,3780,83,3742,90,3741,85,3779,77,3993,46,4172,24"/>
-<area shape="rect" href="us_serial_wombat_h_s_counter_8h.html" title=" " alt="" coords="3804,88,3982,115"/>
+<area shape="rect" href="usus_serial_wombat_h_s_counter_8h.html" title=" " alt="" coords="3804,88,3982,115"/>
 <area shape="poly" title=" " alt="" coords="4174,37,3942,90,3941,85,4173,32"/>
-<area shape="rect" href="us_serial_wombat_i_r_rx_8h.html" title=" " alt="" coords="4006,88,4150,115"/>
+<area shape="rect" href="usus_serial_wombat_i_r_rx_8h.html" title=" " alt="" coords="4006,88,4150,115"/>
 <area shape="poly" title=" " alt="" coords="4200,41,4098,90,4096,85,4197,36"/>
-<area shape="rect" href="us_serial_wombat_i_r_tx_8h.html" title=" " alt="" coords="4174,88,4316,115"/>
+<area shape="rect" href="usus_serial_wombat_i_r_tx_8h.html" title=" " alt="" coords="4174,88,4316,115"/>
 <area shape="poly" title=" " alt="" coords="4239,48,4241,88,4235,88,4234,48"/>
-<area shape="rect" href="us_serial_wombat_liquid_crystal_8h.html" title=" " alt="" coords="4340,88,4529,115"/>
+<area shape="rect" href="usus_serial_wombat_liquid_crystal_8h.html" title=" " alt="" coords="4340,88,4529,115"/>
 <area shape="poly" title=" " alt="" coords="4282,36,4399,85,4397,90,4280,41"/>
-<area shape="rect" href="us_serial_wombat_matrix_keypad_8h.html" title=" " alt="" coords="4554,88,4747,115"/>
+<area shape="rect" href="usus_serial_wombat_matrix_keypad_8h.html" title=" " alt="" coords="4554,88,4747,115"/>
 <area shape="poly" title=" " alt="" coords="4317,33,4580,85,4579,90,4316,38"/>
-<area shape="rect" href="us_serial_wombat_p_s2_keyboard_8h.html" title=" " alt="" coords="4771,88,4964,115"/>
+<area shape="rect" href="usus_serial_wombat_p_s2_keyboard_8h.html" title=" " alt="" coords="4771,88,4964,115"/>
 <area shape="poly" title=" " alt="" coords="4317,25,4512,46,4748,77,4792,85,4791,90,4747,83,4511,52,4317,30"/>
-<area shape="rect" href="us_serial_wombat_p_w_m_8h.html" title=" " alt="" coords="4988,88,5134,115"/>
+<area shape="rect" href="usus_serial_wombat_p_w_m_8h.html" title=" " alt="" coords="4988,88,5134,115"/>
 <area shape="poly" title=" " alt="" coords="4317,20,4602,37,4783,53,4965,77,5002,85,5001,90,4964,83,4782,59,4601,42,4317,25"/>
-<area shape="rect" href="us_serial_wombat_processed_input_pin_8h.html" title=" " alt="" coords="5158,80,5351,123"/>
+<area shape="rect" href="usus_serial_wombat_processed_input_pin_8h.html" title=" " alt="" coords="5158,80,5351,123"/>
 <area shape="poly" title=" " alt="" coords="4317,19,4669,36,4900,53,5134,77,5157,81,5156,86,5134,83,4900,58,4669,41,4317,25"/>
-<area shape="rect" href="us_serial_wombat_protected_output_8h.html" title=" " alt="" coords="5375,88,5584,115"/>
+<area shape="rect" href="usus_serial_wombat_protected_output_8h.html" title=" " alt="" coords="5375,88,5584,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,4499,23,4755,33,5051,50,5352,77,5403,85,5402,90,5351,83,5051,55,4755,38,4499,28,4317,24"/>
-<area shape="rect" href="us_serial_wombat_pulse_on_change_8h.html" title=" " alt="" coords="5607,88,5816,115"/>
+<area shape="rect" href="usus_serial_wombat_pulse_on_change_8h.html" title=" " alt="" coords="5607,88,5816,115"/>
 <area shape="poly" title=" " alt="" coords="4317,17,4532,20,4845,28,5211,46,5399,60,5584,77,5635,85,5635,90,5583,83,5399,65,5210,51,4845,33,4532,25,4317,23"/>
-<area shape="rect" href="us_serial_wombat_pulse_timer_8h.html" title=" " alt="" coords="5839,88,6018,115"/>
+<area shape="rect" href="usus_serial_wombat_pulse_timer_8h.html" title=" " alt="" coords="5839,88,6018,115"/>
 <area shape="poly" title=" " alt="" coords="4317,19,5055,37,5494,54,5677,65,5816,77,5862,85,5861,90,5815,83,5677,70,5494,60,5055,42,4317,24"/>
-<area shape="rect" href="us_serial_wombat_quad_enc_8h.html" title=" " alt="" coords="6042,88,6210,115"/>
+<area shape="rect" href="usus_serial_wombat_quad_enc_8h.html" title=" " alt="" coords="6042,88,6210,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,4657,23,5149,34,5650,51,5860,63,6019,77,6062,85,6062,90,6018,83,5860,69,5650,57,5149,39,4657,28,4317,23"/>
-<area shape="rect" href="us_serial_wombat_queue_8h.html" title=" " alt="" coords="6234,88,6386,115"/>
+<area shape="rect" href="usus_serial_wombat_queue_8h.html" title=" " alt="" coords="6234,88,6386,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,4690,21,5238,30,5798,48,6033,61,6211,77,6251,85,6250,90,6210,83,6033,66,5798,53,5237,35,4690,26,4317,23"/>
-<area shape="rect" href="us_serial_wombat_queued_pulse_output_8h.html" title=" " alt="" coords="6410,88,6640,115"/>
+<area shape="rect" href="usus_serial_wombat_queued_pulse_output_8h.html" title=" " alt="" coords="6410,88,6640,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,5318,35,5933,52,6191,64,6386,77,6444,85,6443,90,6386,83,6191,69,5933,58,5318,40,4317,23"/>
-<area shape="rect" href="us_serial_wombat_random_blink_8h.html" title=" " alt="" coords="6664,88,6855,115"/>
+<area shape="rect" href="usus_serial_wombat_random_blink_8h.html" title=" " alt="" coords="6664,88,6855,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,4761,21,5433,30,6128,48,6420,61,6640,77,6690,85,6689,90,6639,83,6419,66,6128,53,5433,35,4761,26,4317,23"/>
-<area shape="rect" href="us_serial_wombat_resistance_input_8h.html" title=" " alt="" coords="6879,88,7088,115"/>
+<area shape="rect" href="usus_serial_wombat_resistance_input_8h.html" title=" " alt="" coords="6879,88,7088,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,4796,20,5531,29,6294,47,6614,61,6856,77,6909,85,6909,90,6855,83,6614,66,6294,52,5531,35,4796,26,4317,23"/>
-<area shape="rect" href="us_serial_wombat_s_p_i_8h.html" title=" " alt="" coords="7112,88,7247,115"/>
+<area shape="rect" href="usus_serial_wombat_s_p_i_8h.html" title=" " alt="" coords="7112,88,7247,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,5752,35,6594,53,6905,64,7088,77,7126,85,7125,90,7087,83,6904,69,6594,58,5752,40,4317,23"/>
-<area shape="rect" href="us_serial_wombat_servo_8h.html" title=" " alt="" coords="7271,88,7418,115"/>
+<area shape="rect" href="usus_serial_wombat_servo_8h.html" title=" " alt="" coords="7271,88,7418,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,5831,35,6724,53,7053,64,7248,77,7288,85,7287,90,7247,83,7053,69,6724,58,5831,40,4317,23"/>
-<area shape="rect" href="us_serial_wombat_simulated_quad_enc_8h.html" title=" " alt="" coords="7442,80,7634,123"/>
+<area shape="rect" href="usus_serial_wombat_simulated_quad_enc_8h.html" title=" " alt="" coords="7442,80,7634,123"/>
 <area shape="poly" title=" " alt="" coords="4317,17,4889,17,5791,23,6276,30,6735,41,7132,56,7430,77,7443,79,7442,84,7430,83,7131,62,6735,46,6276,35,5791,28,4888,22,4317,22"/>
-<area shape="rect" href="us_serial_wombat_t_m1637_8h.html" title=" " alt="" coords="7658,88,7818,115"/>
+<area shape="rect" href="usus_serial_wombat_t_m1637_8h.html" title=" " alt="" coords="7658,88,7818,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,4982,23,6021,34,7037,52,7413,64,7634,77,7678,85,7677,90,7634,83,7413,69,7037,57,6021,39,4982,28,4317,23"/>
-<area shape="rect" href="us_serial_wombat_throughput_consumer_8h.html" title=" " alt="" coords="7843,88,8081,115"/>
+<area shape="rect" href="usus_serial_wombat_throughput_consumer_8h.html" title=" " alt="" coords="7843,88,8081,115"/>
 <area shape="poly" title=" " alt="" coords="4317,17,4950,18,5965,25,6512,32,7031,43,7480,58,7818,77,7879,85,7879,90,7818,83,7480,63,7031,48,6512,37,5964,30,4950,23,4317,23"/>
-<area shape="rect" href="us_serial_wombat_u_a_r_t_8h.html" title=" " alt="" coords="8105,88,8254,115"/>
+<area shape="rect" href="usus_serial_wombat_u_a_r_t_8h.html" title=" " alt="" coords="8105,88,8254,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,5060,21,6240,30,7399,48,7828,61,7980,69,8081,77,8122,85,8121,90,8080,83,7980,74,7828,67,7399,54,6239,36,5060,26,4317,23"/>
-<area shape="rect" href="us_serial_wombat_ultrasonic_distance_sensor_8h.html" title=" " alt="" coords="8278,80,8492,123"/>
+<area shape="rect" href="usus_serial_wombat_ultrasonic_distance_sensor_8h.html" title=" " alt="" coords="8278,80,8492,123"/>
 <area shape="poly" title=" " alt="" coords="4317,18,6324,35,7539,53,7989,64,8254,77,8278,80,8278,85,8254,83,7989,70,7539,58,6324,40,4317,23"/>
-<area shape="rect" href="us_serial_wombat_w_s2812_8h.html" title=" " alt="" coords="8515,88,8678,115"/>
+<area shape="rect" href="usus_serial_wombat_w_s2812_8h.html" title=" " alt="" coords="8515,88,8678,115"/>
 <area shape="poly" title=" " alt="" coords="4317,17,5130,21,6440,30,7731,48,8210,61,8380,69,8492,77,8536,85,8535,90,8491,83,8379,74,8210,66,7731,53,6440,35,5130,26,4317,23"/>
-<area shape="rect" href="us_serial_wombat_watchdog_8h.html" title=" " alt="" coords="8703,88,8874,115"/>
+<area shape="rect" href="usus_serial_wombat_watchdog_8h.html" title=" " alt="" coords="8703,88,8874,115"/>
 <area shape="poly" title=" " alt="" coords="4317,18,5162,21,6530,30,7882,48,8383,61,8561,69,8678,77,8725,85,8724,90,8678,83,8561,74,8383,66,7882,53,6530,35,5162,26,4317,23"/>
 <area shape="poly" title=" " alt="" coords="139,81,160,77,269,67,434,59,901,44,1496,34,2156,26,3421,19,4188,17,4188,23,3421,24,2157,32,1496,39,901,50,435,64,270,73,161,83,140,87"/>
 <area shape="poly" title=" " alt="" coords="285,81,304,77,409,67,568,58,1017,44,1590,33,2226,26,3445,19,4188,17,4188,23,3445,24,2226,31,1590,38,1017,49,568,63,410,72,305,83,286,86"/>
@@ -287,12 +287,12 @@ This graph shows which files directly or indirectly include this file:</div>
 <area shape="poly" title=" " alt="" coords="8262,81,7976,68,7510,57,6277,39,4302,23,4302,18,6277,34,7510,52,7976,63,8263,76"/>
 <area shape="poly" title=" " alt="" coords="8543,87,8515,83,8401,74,8228,66,7740,53,7116,42,6424,35,5100,26,4302,23,4302,17,5100,20,6424,29,7116,37,7740,47,8229,61,8402,69,8516,77,8544,82"/>
 <area shape="poly" title=" " alt="" coords="8732,87,8702,83,8583,74,8402,66,7890,53,6514,35,5131,26,4302,23,4302,17,5131,20,6514,29,7891,47,8402,61,8583,69,8702,77,8733,82"/>
-<area shape="rect" href="us_serial_wombat_watchdog_8cpp.html" title=" " alt="" coords="8696,171,8882,197"/>
+<area shape="rect" href="usus_serial_wombat_watchdog_8cpp.html" title=" " alt="" coords="8696,171,8882,197"/>
 <area shape="poly" title=" " alt="" coords="8792,130,8792,171,8786,171,8786,130"/>
 </map>
 </div>
 </div>
-<p><a href="us_serial_wombat_8h_source.html">Go to the source code of this file.</a></p>
+<p><a href="usus_serial_wombat_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -594,7 +594,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">((((uint32_t) _array[_index +3])&lt;&lt;24) + (((uint32_t) _array[_index +2])&lt;&lt;16) + (((uint32_t) _array[_index +1])&lt;&lt;8) + _array[_index])</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00051">51</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00051">51</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -612,7 +612,7 @@ Functions</h2></td></tr>
 
 <p>endTransmission returned data too long </p>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00188">188</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00188">188</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -630,7 +630,7 @@ Functions</h2></td></tr>
 
 <p>Write routine returned wrong number of bytes. </p>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00187">187</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00187">187</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -648,7 +648,7 @@ Functions</h2></td></tr>
 
 <p>endTransmission returned address NACK </p>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00189">189</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00189">189</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -666,7 +666,7 @@ Functions</h2></td></tr>
 
 <p>endTransmission returned data NACK </p>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00190">190</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00190">190</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -684,7 +684,7 @@ Functions</h2></td></tr>
 
 <p>endTransmission returned other error </p>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00191">191</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00191">191</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -700,7 +700,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00035">35</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00035">35</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -716,7 +716,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00053">53</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00053">53</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -732,7 +732,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00052">52</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00052">52</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -748,7 +748,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00054">54</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00054">54</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -770,7 +770,7 @@ Functions</h2></td></tr>
 </div><!-- fragment -->
 <p>Convert a uint16_t to two bytes in little endian format for array initialization. </p>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00046">46</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00046">46</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -792,7 +792,7 @@ Functions</h2></td></tr>
 </div><!-- fragment -->
 <p>Convert a uint32_t to four bytes in little endian format for array initialization. </p>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00049">49</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00049">49</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -808,7 +808,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00193">193</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00193">193</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -825,7 +825,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00305">305</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00305">305</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -970,7 +970,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00195">195</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00195">195</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -1112,7 +1112,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00065">65</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00065">65</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -1210,7 +1210,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00260">260</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00260">260</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -1231,7 +1231,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ae7ce1d259b8322ef3c3d8ef1360c78c8a43761b97d7133e77ef367253d394f344" name="ae7ce1d259b8322ef3c3d8ef1360c78c8a43761b97d7133e77ef367253d394f344"></a>SW_INPUT&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8h_source.html#l00056">56</a> of file <a class="el" href="us_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8h_source.html#l00056">56</a> of file <a class="el" href="usus_serial_wombat_8h_source.html">SerialWombat.h</a>.</p>
 
 </div>
 </div>
@@ -1264,7 +1264,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="us_serial_wombat_8cpp_source.html#l00340">340</a> of file <a class="el" href="us_serial_wombat_8cpp_source.html">SerialWombat.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usus_serial_wombat_8cpp_source.html#l00340">340</a> of file <a class="el" href="usus_serial_wombat_8cpp_source.html">SerialWombat.cpp</a>.</p>
 
 </div>
 </div>
