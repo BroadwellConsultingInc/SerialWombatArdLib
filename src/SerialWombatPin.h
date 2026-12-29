@@ -138,9 +138,19 @@ public:
             uint8_t tx[] = { (uint8_t)(200 +packetNumber), _pin, _pinMode,SW_LE16(param0),param1,param2,param3} ;
             return (_sw.sendPacket(tx));
         }
+  int16_t initPacketNoResponse(uint8_t packetNumber,uint32_t param0 = 0x55555555, uint8_t param1 = 0x55)
+        {
+            uint8_t tx[] = { (uint8_t)(200 +packetNumber), _pin, _pinMode,SW_LE32(param0),param1} ;
+            return (_sw.sendPacket(tx));
+        }
   int16_t initPacketNoResponse(uint8_t packetNumber,uint16_t param0,uint16_t param1, uint8_t param2 = 0x55)
         {
             uint8_t tx[] = { (uint8_t)(200 +packetNumber), _pin, _pinMode, SW_LE16(param0),SW_LE16(param1),param2 };
+            return (_sw.sendPacket(tx));
+        }
+  int16_t initPacketNoResponse(uint8_t packetNumber,uint8_t param0,uint16_t param1, uint16_t param2 = 0x5555)
+        {
+            uint8_t tx[] = { (uint8_t)(200 +packetNumber), _pin, _pinMode, param0,SW_LE16(param1),SW_LE16(param2)};
             return (_sw.sendPacket(tx));
         }
 	/*!

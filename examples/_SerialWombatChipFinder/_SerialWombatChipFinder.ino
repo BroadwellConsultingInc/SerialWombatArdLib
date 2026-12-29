@@ -58,7 +58,12 @@ void setup() {
   Serial.println("Serial Wombat chip Finder");
   Serial.println();
 
-  
+  #ifdef ESP32
+      Wire.setTimeout(50000);
+        esp_log_level_set("*", ESP_LOG_NONE);
+#else
+  Wire.setTimeout(1000);
+  #endif
 
 
 }
@@ -151,7 +156,7 @@ void loop() {
 
 
         }
-        if (sw.isConfiguredWithStartupCommands())
+        if (sw.readVersion_uint32() >= 262 && sw.isConfiguredWithStartupCommands())
         {
           Serial.println("*****  NOTE:  STARTUP COMMANDS ARE CONFIGURED SO PIN BEHAVIOR MAY VARY FROM DEFAULT.   *****");
           Serial.println("*****  STARTUP COMMANDS CAN BE ERASED BY REDOWNLOADING FIRMWARE.   *****");

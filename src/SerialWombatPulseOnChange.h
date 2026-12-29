@@ -1,6 +1,6 @@
 #pragma once
 /*
-Copyright 2022-2024 Broadwell Consulting Inc.
+Copyright 2022-2026 Broadwell Consulting Inc.
 
 "Serial Wombat" is a registered trademark of Broadwell Consulting Inc. in
 the United States.  See SerialWombat.com for usage guidance.
@@ -98,20 +98,37 @@ public:
 	@param pin The Serial Wombat pin that will pulse on change
 	@param activeMode The mode the pin will be set to when the true condition occurs.  Default is SW_HIGH
 	@param inactiveMode The mode the pin will be set to when the true condition does not occur.  Default is SW_LOW
-	@param pulseOnTime The Number of mS that the pulse will last when the true condition occurs.  Set to 65535 to stay on constantly until condition is false
+	@param pulseOnTime The Number of mS that the pulse will last when the true condition occurs.  Set to 0xFFFFFFFF to stay on constantly until condition is false
 	@param pulseOffTime the number of mS that the pulse will stay off until another pulse can be triggered.
 	@param orNotAnd 0 = all initialized entries must be true to generate pulse.  1 = Any intitialized entry will generate a pulse if true
 	@param PWMperiod the period in uS of ouput pulse.  Set to 0 for constant Active.
 	@param PWMdutyCycle for output pulse.  Only valid if PWM Period is not 0.
 	*/
-	int16_t begin(uint8_t pin, SerialWombatPinState_t activeMode = SW_HIGH, SerialWombatPinState_t inactiveMode = SW_LOW, uint16_t pulseOnTime = 50, uint16_t pulseOffTime = 50, uint8_t orNotAnd = 1, uint16_t PWMperiod = 0, uint16_t PWMdutyCycle = 0x8000)
+	int16_t begin(uint8_t pin, SerialWombatPinState_t activeMode = SW_HIGH, SerialWombatPinState_t inactiveMode = SW_LOW, uint32_t pulseOnTime = 50, uint16_t pulseOffTime = 50, uint8_t orNotAnd = 1, uint16_t PWMperiod = 0, uint16_t PWMdutyCycle = 0x8000, uint8_t inactiveToActivePin = 255, uint16_t inactiveToActiveValue = 0xFFFF, uint8_t activeToInactivePin = 255, uint16_t activeToInactiveValue = 0x0000)
 {
 	int16_t result;
 	_pin = pin;
 
 	result = initPacketNoResponse(0,(uint8_t)activeMode,(uint8_t)inactiveMode, orNotAnd); if (result < 0) { return result; }
-	result = initPacketNoResponse(1,pulseOnTime,pulseOffTime); if (result < 0) { return result; }
-	return initPacketNoResponse(2,PWMperiod,PWMdutyCycle); 
+	result = initPacketNoResponse(1,((uint16_t)pulseOnTime),pulseOffTime); if (result < 0) { return result; }
+	if (pulseOnTime > 0xFFFF)
+	{
+		result = initPacketNoResponse(5,pulseOnTime); if (result < 0) { return result; }
+	}
+	if (PWMperiod != 0)
+	{
+		initPacketNoResponse(2,PWMperiod,PWMdutyCycle); 
+
+	}
+	if (inactiveToActivePin != 255)
+	{
+		result = initPacketNoResponse(7,inactiveToActivePin,inactiveToActiveValue ); if (result < 0) { return result; }
+	}
+	if (activeToInactivePin != 255)
+	{
+		result = initPacketNoResponse(8,activeToInactivePin,activeToInactiveValue ); if (result < 0) { return result; }
+	}
+	return result;
 }
 
 	/*!
