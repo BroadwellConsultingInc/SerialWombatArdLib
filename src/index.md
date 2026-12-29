@@ -100,15 +100,9 @@ Support for a mode does not guarantee every option on every pin.
 | Watchdog | \ref SerialWombatWatchdog | Yes | — | — | Yes |
 | WS2812 LED Driver | \ref SerialWombatWS2812 | — | — | Yes | Yes |
 
-The SW18AB catalog lists **Counter** (mode 9), but the
-[shared firmware dispatcher](https://github.com/BroadwellConsultingInc/SerialWombat/blob/main/SerialWombatPinModes/protocolCommon.c)
-has no corresponding handler. For **High Speed Counter** (mode 30), use
-SerialWombatHSCounter. **Frame Timer** (mode 21) is enabled in the
-[SW18AB source](https://github.com/BroadwellConsultingInc/SerialWombat/blob/main/SerialWombat18A_18B/SerialWombat18A_18B.X/swFeatureEnable.h)
-but absent from the catalog. Neither discrepancy has been verified on the released binary.
 
 For modes marked **raw packets**, SerialWombatChip::sendPacket() provides
-protocol access without a dedicated Arduino class.
+protocol access without a dedicated Arduino class.  This is typically when firmware pin modes are in prototyping phase in cooperation with a user and not officially supported.
 
 Related APIs
 ------------
